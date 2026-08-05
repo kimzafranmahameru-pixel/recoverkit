@@ -1,0 +1,44 @@
+# Evidence must never reach the repository.
+# Case bundles hold recovered personal data of the device owner AND of every
+# person they ever messaged. Treat an accidental commit as a data breach.
+cases/
+*.case/
+extraction/
+recovered/
+*.ledger.db
+manifest.json
+!docs/**/manifest.json
+*.ab
+*.crypt1[2-9]
+msgstore*.db*
+ChatStorage.sqlite*
+Photos.sqlite*
+sms.db*
+*.ithmb
+*.E01
+*.dd
+*.raw
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.tox/
+
+# Tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+uv.lock
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+*.swp
