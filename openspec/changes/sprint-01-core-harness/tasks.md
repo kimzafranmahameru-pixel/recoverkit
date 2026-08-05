@@ -13,10 +13,10 @@
 
 ## 3. Case bundle (H1.2)
 
-- [ ] 3.1 `hashing.py`: SHA-256 helpers, content-addressed path derivation `recovered/<method>/<ab>/<sha256>.<ext>`
-- [ ] 3.2 `case.py`: bundle creation, layout, `extraction/` read-only handling (pathlib everywhere)
-- [ ] 3.3 `manifest.py`: manifest write/read per `docs/MANIFEST.md`, pre/post input hashes, outputs, errors list
-- [ ] 3.4 Tests: extraction immutability asserted; hash mismatch fails loudly; store dedups identical bytes; outputs↔disk both directions; `docs/MANIFEST.md` verification snippets pass on an empty run
+- [x] 3.1 `hashing.py`: SHA-256 helpers, content-addressed path derivation `recovered/<method>/<ab>/<sha256>.<ext>`
+- [x] 3.2 `case.py`: bundle creation, layout, `extraction/` read-only handling (pathlib everywhere)
+- [x] 3.3 `manifest.py`: manifest write/read per `docs/MANIFEST.md`, pre/post input hashes, outputs, errors list
+- [x] 3.4 Tests: extraction immutability asserted; hash mismatch fails loudly; store dedups identical bytes; outputs↔disk both directions; `docs/MANIFEST.md` verification snippets pass on an empty run
 
 ## 4. Subprocess seam (H1.3)
 
