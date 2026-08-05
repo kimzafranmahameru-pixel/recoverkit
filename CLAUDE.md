@@ -131,6 +131,10 @@ Never restate what the next line does. Never narrate a change or justify why an
 edit is correct — that is a note to a reviewer, and it turns into noise the
 moment the change merges.
 
+**No module docstrings or file-header comments.** Files start at the first
+import. What a module is for belongs in `docs/`, not in a banner at the top of
+the file.
+
 All comments, docstrings and identifiers are written in **English**, whatever
 language the surrounding discussion happened in.
 
