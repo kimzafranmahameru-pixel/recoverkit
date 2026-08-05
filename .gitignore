@@ -45,3 +45,6 @@ uv.lock
 
 # Documentation Initial
 docs/*
+
+# Codebase Memory
+.codebase-memory/*
