@@ -70,7 +70,7 @@ packages = ["src/recoverkit"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-q --strict-markers"
+addopts = "-q --strict-markers -m 'not needs_external and not slow'"
 markers = [
     "needs_external: requires a real external binary, skipped by default in CI",
     "slow: excluded from the default run",
