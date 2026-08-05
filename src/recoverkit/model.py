@@ -1,9 +1,3 @@
-"""The RecoveredItem data model. Single source of truth — see docs/DATA_MODEL.md.
-
-Confidence is derived, never assigned. The mapping below is version 1, frozen
-alongside ledger schema_version 1, and must stay identical to docs/CONFIDENCE.md.
-"""
-
 import hashlib
 from datetime import UTC, datetime
 from enum import StrEnum

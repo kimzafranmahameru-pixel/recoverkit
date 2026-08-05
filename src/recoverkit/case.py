@@ -1,10 +1,3 @@
-"""Case bundle: the on-disk layout every downstream stage operates on.
-
-extraction/ is written only during acquisition, then sealed. Permission bits
-are best-effort defence; the authoritative invariant is hash equality recorded
-in the manifest (see docs/MANIFEST.md).
-"""
-
 import contextlib
 import shutil
 from pathlib import Path

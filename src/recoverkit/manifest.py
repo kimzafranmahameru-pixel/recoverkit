@@ -1,5 +1,3 @@
-"""Run manifest, mirroring docs/MANIFEST.md. Verifiable without RecoverKit."""
-
 import secrets
 import time
 from datetime import UTC, datetime

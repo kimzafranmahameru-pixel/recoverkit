@@ -1,5 +1,3 @@
-"""SHA-256 helpers and content-addressed path derivation."""
-
 import hashlib
 from pathlib import Path, PurePosixPath
 
