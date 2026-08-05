@@ -43,8 +43,11 @@ uv.lock
 .DS_Store
 *.swp
 
-# Documentation Initial
-docs/*
+# Working notes for AI-assisted development sessions. Not part of the project's
+# published documentation. CLAUDE.md at the repository root IS tracked, on
+# purpose: contributors using an AI assistant should start from the same
+# constraints the maintainers do.
+.ai/
 
 # Codebase Memory
 .codebase-memory/*
