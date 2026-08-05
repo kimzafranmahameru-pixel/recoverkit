@@ -38,7 +38,7 @@ mitigation is starting from an existing backup and committing a synthetic
 encrypted-backup fixture from the first commit, so the decryption chain is
 covered by tests rather than by hope.
 
-## v0.2 — negative evidence, Android without root, triage
+## v0.2 — negative evidence, Android without root, triage, first GUI
 
 The release that makes the tool useful to people who do not have a jailbroken
 iPhone and a cable.
@@ -58,6 +58,12 @@ The plugin convention goes live here too, once there are four or more modules to
 justify it. Image import lands, which decouples analysis from devices entirely
 and unlocks the full testing strategy.
 
+A minimal desktop wizard also ships in this release — the first one where
+someone who will never open a terminal can recover their files: import or
+connect, scan, browse what is recoverable, export. It is a thin pywebview shell
+over the same engine, reusing the report templates as its frontend, with no
+recovery logic of its own. The full GUI experience matures in v0.3.
+
 ## v0.3 — carving, WhatsApp, correlation, GUI
 
 The release people will talk about.
@@ -70,9 +76,10 @@ Cross-source correlation lands here rather than earlier, because only now are
 there three or more independent source classes to fuse. Correlation with two
 sources is a join; with five it is the feature that justifies the project.
 
-The desktop GUI ships in this release, along with PyInstaller packaging for
+The desktop GUI matures in this release, along with PyInstaller packaging for
 Linux, macOS and Windows. The report gains the corroboration view and the
-confidence appendix.
+confidence appendix; the GUI shares its frontend with the report, so the v0.2
+wizard gains both in the same stroke, plus progress for long scans.
 
 ## v1.0 — completeness, trust, packaging
 
