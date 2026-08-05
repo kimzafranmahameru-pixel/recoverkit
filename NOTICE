@@ -1,0 +1,15 @@
+RecoverKit
+Copyright 2026 The RecoverKit Authors
+
+This product includes software developed at
+the RecoverKit project (https://github.com/recoverkit/recoverkit).
+
+RecoverKit invokes, and in some configurations depends on, third-party
+software distributed under its own licence terms. Every such component is
+listed in THIRD_PARTY_LICENSES.md together with its licence and the way
+RecoverKit integrates with it (imported as a library, or invoked as a
+separate process).
+
+Components licensed under the GNU GPL are invoked exclusively as separate
+processes. They are neither linked into, nor imported by, nor distributed
+as part of this work. See docs/ARCHITECTURE.md, section "Licence boundary".
