@@ -6,10 +6,10 @@
 
 ## 2. Model (H1.1)
 
-- [ ] 2.1 `model.py`: `RecoveryMethod` enum + method-class mapping
-- [ ] 2.2 `model.py`: `RecoveredItem` (pydantic v2, frozen), derived `item_id`, `schema_version = 1`
-- [ ] 2.3 `model.py`: versioned confidence table (mapping v1) + derivation function (base tier, magic-byte downgrade, cross-class escalation, single step, capped at high)
-- [ ] 2.4 Tests: confidence table matches `docs/CONFIDENCE.md` verbatim; hand-setting confidence impossible; item_id stable; worked examples from CONFIDENCE.md as cases
+- [x] 2.1 `model.py`: `RecoveryMethod` enum + method-class mapping
+- [x] 2.2 `model.py`: `RecoveredItem` (pydantic v2, frozen), derived `item_id`, `schema_version = 1`
+- [x] 2.3 `model.py`: versioned confidence table (mapping v1) + derivation function (base tier, magic-byte downgrade, cross-class escalation, single step, capped at high)
+- [x] 2.4 Tests: confidence table matches `docs/CONFIDENCE.md` verbatim; hand-setting confidence impossible; item_id stable; worked examples from CONFIDENCE.md as cases
 
 ## 3. Case bundle (H1.2)
 

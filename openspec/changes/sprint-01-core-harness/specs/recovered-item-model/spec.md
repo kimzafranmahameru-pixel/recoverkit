@@ -58,7 +58,9 @@ no constructor argument, no writable attribute.
 
 ### Requirement: Downgrade on validation failure
 The tier SHALL drop to `low`, regardless of method, when content is present
-and fails magic-byte validation against its declared MIME type.
+and fails magic-byte validation against its declared MIME type. Exception per
+the base-tier table in `docs/CONFIDENCE.md`: `orphan_inode` drops to `medium`,
+because filename and timestamps survive in the inode.
 
 #### Scenario: Claimed JPEG without JPEG magic
 - **WHEN** an `intact_trash` item's content does not start with the magic bytes of its declared MIME
