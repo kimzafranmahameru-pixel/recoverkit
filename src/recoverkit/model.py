@@ -1,9 +1,9 @@
 import hashlib
 from datetime import UTC, datetime
 from enum import StrEnum
-from typing import Any, Literal
+from typing import Any, Literal, Self
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, computed_field, field_validator
+from pydantic import AwareDatetime, BaseModel, ConfigDict, computed_field, field_validator, model_validator
 
 SCHEMA_VERSION = 1
 CONFIDENCE_MAPPING_VERSION = 1
@@ -122,6 +122,12 @@ def derive_confidence(
 
 
 class RecoveredItem(BaseModel):
+    @model_validator(mode="after")
+    def _validate_corroboration(self) -> Self:
+        if self.corroborated_classes and not self.corroborations:
+            raise ValueError("corroborated_classes requires non-empty corroborations")
+        return self
+
     model_config = ConfigDict(frozen=True, extra="forbid")
 
     schema_version: Literal[1] = 1
@@ -167,7 +173,8 @@ class RecoveredItem(BaseModel):
     @computed_field  # type: ignore[prop-decorator]
     @property
     def item_id(self) -> str:
-        basis = self.module + self.source_locator + (self.content_sha256 or "")
+        parts = [self.module, self.source_sha256, self.source_locator, self.content_sha256 or ""]
+        basis = "|".join(parts)
         return hashlib.sha256(basis.encode()).hexdigest()[:32]
 
     @computed_field  # type: ignore[prop-decorator]

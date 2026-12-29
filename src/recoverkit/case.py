@@ -42,20 +42,28 @@ class CaseBundle:
         return self.root / "ledger.db"
 
     def add_source(self, source: Path, relative: str) -> FileRecord:
-        """Acquisition-time only: copy a source file into extraction/."""
+        """Acquisition-only time: copy a source file into extraction/."""
+        if (self.root / ".sealed").exists() or (self.extraction_dir / ".sealed").exists():
+            raise PermissionError("extraction is sealed")
+        src_path = Path(source)
+        src_hash = sha256_file(src_path)
         dest = self.extraction_dir / relative
         if not dest.resolve().is_relative_to(self.extraction_dir.resolve()):
             raise ValueError(f"path escapes extraction/: {relative}")
+        if dest.exists():
+            raise FileExistsError(str(dest))
         dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(source, dest)
+        shutil.copy2(src_path, dest)
+        dst_hash = sha256_file(dest)
+        if dst_hash != src_hash:
+            raise OSError(f"hash mismatch on copy: {relative}")
         with contextlib.suppress(OSError):
             dest.chmod(0o444)
         return FileRecord(
             path=dest.relative_to(self.root).as_posix(),
-            sha256=sha256_file(dest),
+            sha256=dst_hash,
             size=dest.stat().st_size,
         )
-
     def seal_extraction(self) -> None:
         for path in self.extraction_dir.rglob("*"):
             with contextlib.suppress(OSError):
